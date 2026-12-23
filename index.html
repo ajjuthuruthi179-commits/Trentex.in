@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRENTEX.IN</title>
+<meta name="description" content="TRENTEX.IN groom wear, bride wear, stitching and dress fabrics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div class="promo" id="promo" hidden><div class="wrap" id="promoin"></div></div>
+<header class="top">
+  <div class="wrap bar">
+    <div class="l">
+      <button class="ico" id="menubtn" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="ico" id="srchbtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+    </div>
+    <a class="brand" href="#home" aria-label="TRENTEX home"><img src="logo-dark.png" alt="TRENTEX"></a>
+    <div class="r"><button class="ico" id="cartbtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="cartn" hidden>0</b></button></div>
+  </div>
+  <div class="wrap srow" id="srow" hidden><input class="search" id="q" type="search" placeholder="Search dresses" autocomplete="off" aria-label="Search dresses"></div>
+</header>
+<div id="app"><div class="loading">Loading</div></div>
+<footer><div class="wrap">
+  <img src="logo-white.png" alt="TRENTEX" style="height:26px;width:auto;align-self:flex-start">
+  <div>Groom wear, bride wear, stitching and dress fabrics.</div>
+  <a href="owner.html">Owner Login</a>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
