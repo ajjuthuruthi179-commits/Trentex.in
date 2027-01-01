@@ -22,7 +22,7 @@ function paintPromo() {
   $("promo").hidden = !data.shop.promo && !clock;
   const two = (n) => String(n).padStart(2, "0");
   const parts = clock ? [[Math.floor(left / 3600000), "hrs"], [Math.floor(left / 60000) % 60, "mins"], [Math.floor(left / 1000) % 60, "secs"]] : [];
-  $("promoin").replaceChildren(h("span", {}, data.shop.promo || ""), clock ? h("div", { class: "clock" }, parts.flatMap(([v, t], n) => [n ? h("span", { style: "margin-top:3px" }, ":") : null, h("div", {}, h("b", {}, two(v)), t)])) : null);
+  $("promoin").replaceChildren(h("span", {}, data.shop.promo || ""), ...(clock ? [h("div", { class: "clock" }, parts.flatMap(([v, t], n) => [n ? h("span", { style: "margin-top:3px" }, ":") : "", h("div", {}, h("b", {}, two(v)), t)]))] : []));
 }
 function tile(i) {
   const a = art(i);
@@ -47,7 +47,7 @@ function home() {
     h("div", { class: "row" }, h("a", { class: "btn", href: "#shop-groom" }, "Groom Wear"), h("a", { class: "btn alt", href: "#shop-bride" }, "Bride Wear"))));
   return [hero, h("main", {}, h("div", { class: "wrap" },
     h("section", { class: "sec", style: "margin-top:0" }, h("h2", {}, "Shop by type"),
-      h("div", { class: "cats" }, CATS.map((c) => h("a", { class: "cat", href: "#shop-" + c.id }, art({ cat: c.id }), c.name)))),
+      h("div", { class: "cats" }, CATS.map((c) => h("a", { class: "cat", href: "#shop-" + c.id }, art({ cat: c.id, name: c.name, photo: (data.items.find((x) => x.cat === c.id && x.photo) || {}).photo }), c.name)))),
     h("section", { class: "sec" }, h("h2", {}, "New arrivals"),
       data.items.length ? h("div", { class: "grid" }, data.items.slice(0, 8).map(tile)) : h("div", { class: "empty" }, "New dresses are coming soon."))))];
 }
